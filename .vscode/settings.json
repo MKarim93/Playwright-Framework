@@ -1,0 +1,12 @@
+{
+  "cucumber.features": [
+    "tests/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "tests/**/*.ts"
+  ],
+  "cucumberautocomplete.steps": [
+    "tests/**/*.ts"
+  ],
+  "cucumberautocomplete.syncfeatures": "tests/**/*.feature"
+}
