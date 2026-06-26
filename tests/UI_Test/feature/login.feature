@@ -14,7 +14,7 @@ Feature: Verify login
         When I click the Submit button
         Then I should verify url contains "logged-in-successfully/"
 
-        Scenario Outline: Verify user is not able to login with following credentials
+        Scenario Outline: Verify user is not able to login with following "<username>" and "<password>"
         Given I navigate to "https://practicetestautomation.com/practice-test-login/"
         And I enter the username "<username>"
         And I enter the password "<password>"

@@ -1,23 +1,23 @@
 import {expect} from '@playwright/test';
-import { url } from 'node:inspector';
 import {createBdd} from 'playwright-bdd';
+import {test} from "../fixture/fixtures";
 
-const {Given, When, Then} = createBdd();
+const {Given, When, Then} = createBdd(test);
 
-Given('I navigate to {string}', async ({page}, url) => {
-  await page.goto(url);
+Given('I navigate to {string}', async ({loginPage, page}, url) => {
+  await loginPage.navigateToURL(url);
 });
 
-Given('I enter the username {string}', async ({page}, username) => {
-  await page.getByLabel('Username').fill(username)
+Given('I enter the username {string}', async ({loginPage}, username) => {
+  await loginPage.enterUsername(username);
 });
 
-Given('I enter the password {string}', async ({page}, password) => {
-  await page.getByLabel('Password').fill(password)
+Given('I enter the password {string}', async ({loginPage}, password) => {
+  await loginPage.enterPassword(password);
 });
 
-When('I click the Submit button', async ({page}) => {
-  await page.getByRole('button', {name: 'Submit'}).click();
+When('I click the Submit button', async ({loginPage}) => {
+  await loginPage.clickSubmitBtn();
 });
 
 Then('I should verify url contains {string}', async ({page}, signedIn_URL) => {

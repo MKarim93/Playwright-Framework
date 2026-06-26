@@ -1,31 +1,31 @@
 // Generated from: tests\UI_Test\feature\login.feature
-import { test } from "playwright-bdd";
+import { test } from "../../../../tests/UI_Test/fixture/fixtures.ts";
 
 test.describe('Verify login', () => {
 
-  test('Verify user is able to login with valid credentials', { tag: ['@login'] }, async ({ Given, When, Then, And, page }) => { 
-    await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { page }); 
-    await And('I enter the username "student"', null, { page }); 
-    await And('I enter the password "Password123"', null, { page }); 
-    await When('I click the Submit button', null, { page }); 
+  test('Verify user is able to login with valid credentials', { tag: ['@login'] }, async ({ Given, When, Then, And, loginPage, page }) => { 
+    await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { loginPage }); 
+    await And('I enter the username "student"', null, { loginPage }); 
+    await And('I enter the password "Password123"', null, { loginPage }); 
+    await When('I click the Submit button', null, { loginPage }); 
     await Then('I should verify url contains "logged-in-successfully/"', null, { page }); 
   });
 
-  test.describe('Verify user is not able to login with following credentials', () => {
+  test.describe('Verify user is not able to login with following "<username>" and "<password>"', () => {
 
-    test('Example #1', { tag: ['@login'] }, async ({ Given, When, Then, And, page }) => { 
-      await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { page }); 
-      await And('I enter the username "incorrectUser"', null, { page }); 
-      await And('I enter the password "Password123"', null, { page }); 
-      await When('I click the Submit button', null, { page }); 
+    test('Verify user is not able to login with following "incorrectUser" and "Password123"', { tag: ['@login'] }, async ({ Given, When, Then, And, loginPage, page }) => { 
+      await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { loginPage }); 
+      await And('I enter the username "incorrectUser"', null, { loginPage }); 
+      await And('I enter the password "Password123"', null, { loginPage }); 
+      await When('I click the Submit button', null, { loginPage }); 
       await Then('I should verify user is not able to login and url contains "practice-test-login/"', null, { page }); 
     });
 
-    test('Example #2', { tag: ['@login'] }, async ({ Given, When, Then, And, page }) => { 
-      await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { page }); 
-      await And('I enter the username "student"', null, { page }); 
-      await And('I enter the password "incorrectPassword"', null, { page }); 
-      await When('I click the Submit button', null, { page }); 
+    test('Verify user is not able to login with following "student" and "incorrectPassword"', { tag: ['@login'] }, async ({ Given, When, Then, And, loginPage, page }) => { 
+      await Given('I navigate to "https://practicetestautomation.com/practice-test-login/"', null, { loginPage }); 
+      await And('I enter the username "student"', null, { loginPage }); 
+      await And('I enter the password "incorrectPassword"', null, { loginPage }); 
+      await When('I click the Submit button', null, { loginPage }); 
       await Then('I should verify user is not able to login and url contains "practice-test-login/"', null, { page }); 
     });
 
